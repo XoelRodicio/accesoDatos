@@ -1,0 +1,6 @@
+2026-11-02 14:12:19.894402+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "empleados" not found (this database is empty); SQL statement:
+SELECT EMP_NO, APELLIDO, OFICIO, SALARIO, DEP_NO FROM empleados [42104-252]
+2026-11-02 14:14:08.527908+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "empleados" not found (this database is empty); SQL statement:
+SELECT EMP_NO, APELLIDO, OFICIO, SALARIO, DEP_NO FROM empleados [42104-252]

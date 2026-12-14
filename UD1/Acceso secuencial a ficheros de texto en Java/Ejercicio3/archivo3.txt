@@ -1,0 +1,7 @@
+Línea A de Fichero 1
+Línea B de Fichero 1
+Línea C de Fichero 1
+Línea D de Fichero 1
+Línea 1 de Fichero 2
+Línea 2 de Fichero 2
+Línea 3 de Fichero 2

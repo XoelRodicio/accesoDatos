@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<libreria>
+    <libro codigo="1">
+        <titulo>Don Quijote de la Mancha</titulo>
+        <autor>Miguel de Cervantes Saavedra</autor>
+        <precio>23.65</precio>
+        <cantidad>5</cantidad>
+    </libro>
+    <libro codigo="2">
+        <titulo>Asesinato en el Orient Express</titulo>
+        <autor>Agatha Christie</autor>
+        <precio>22.6</precio>
+        <cantidad>2</cantidad>
+    </libro>
+</libreria>
+<dependency>
+    <groupId>jakarta.xml.bind</groupId>
+    <artifactId>jakarta.xml.bind-api</artifactId>
+    <version>4.0.2</version>
+    </dependency>
+<dependency>
+    <groupId>com.sun.xml.bind</groupId>
+    <artifactId>jaxb-impl</artifactId>
+    <version>4.0.5</version>
+    <scope>runtime</scope>
+</dependency>

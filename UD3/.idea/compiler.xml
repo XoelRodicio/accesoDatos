@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="Ejercicio3.3" />
+        <module name="Ejercicio1" />
+        <module name="Ejercicio3.2" />
+        <module name="Ejercicio3.1" />
+        <module name="Ejercicio3.1 (1)" />
+        <module name="Ejercicio3.1 (2)" />
+        <module name="Ejercicio3.6" />
+        <module name="Ejercicio3.5" />
+        <module name="Ejercicio3.4" />
+        <module name="Ejercicio3.5 (1)" />
+      </profile>
+    </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="EjecucionDeSentenciasSQLWithJDBC" target="25" />
+      <module name="Ejercicio1" target="25" />
+      <module name="Ejercicio2" target="25" />
+      <module name="Ejercicio2.1" target="25" />
+      <module name="Ejercicio2.2" target="25" />
+      <module name="Ejercicio2.3" target="25" />
+      <module name="Ejercicio2.4" target="25" />
+      <module name="Ejercicio2.5" target="25" />
+      <module name="Ejercicio2.6" target="25" />
+      <module name="Ejercicio2.7" target="25" />
+      <module name="Ejercicio4.1" target="25" />
+      <module name="Ejercicio4.2" target="25" />
+      <module name="Ejercicio4.3" target="25" />
+      <module name="Ejercicio7.1" target="25" />
+      <module name="FuncionalidadesAvanzadasDeJDBC (1)" target="25" />
+      <module name="FuncionalidadesAvanzadasDeJDBC (2)" target="25" />
+      <module name="ImplementacionDeUnCRUDSimpleWithJDBC" target="25" />
+      <module name="PrimerosPasosConJPAeHibernate" target="17" />
+      <module name="PrimerosPasosWithJPAeHibernate" target="17" />
+    </bytecodeTargetLevel>
+  </component>
+</project>

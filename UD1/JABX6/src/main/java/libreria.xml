@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<libreria>
+    <libro codigo="3">
+        <autor>Hans Topo</autor>
+        <cantidad>6</cantidad>
+        <precio>19.45</precio>
+        <titulo>El patito feo</titulo>
+    </libro>
+    <libro codigo="4">
+        <autor>Hans Mole</autor>
+        <cantidad>6</cantidad>
+        <precio>19.45</precio>
+        <titulo>Los tres cerditos</titulo>
+    </libro>
+</libreria>

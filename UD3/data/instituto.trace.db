@@ -1,0 +1,902 @@
+2026-11-02 14:07:51.531396+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "[*]""DROP SCHEMA IF EXISTS empresa_ventas;\\n"" +\000d\000a                ""CREATE SCHEMA IF NOT EXISTS empresa_ventas;\\n"" +\000d\000a                ""USE empresa_ventas;\\n"" +\000d\000a                ""\\n"" +\000d\000a                ""DROP TABLE IF EXISTS departamentos;\\n"" +\000d\000a                ""CREATE TABLE departamentos (\\n"" +\000d\000a                ""DEP_NO int primary key,\\n"" +\000d\000a                ""DNOMBRE varchar(14) ,\\n"" +\000d\000a                ""LOCALIDAD varchar(10)\\n"" +\000d\000a                "") ;\\n"" +\000d\000a                ""\\n"" +\000d\000a                ""INSERT INTO departamentos VALUES (10,'CONTABILIDAD','BARCELONA'),(20,'INVESTIGACION','VALENCIA'),(30,'VENTAS','MADRID'),(40,'PRODUCCION','SEVILLA');\\n"" +\000d\000a                ""\\n"" +\000d\000a                ""DROP TABLE IF EXISTS empleados;\\n"" +\000d\000a                ""CREATE TABLE empleados (\\n"" +\000d\000a                ""EMP_NO int primary key,\\n"" +\000d\000a                ""APELLIDO varchar(8) ,\\n"" +\000d\000a                ""OFICIO varchar(10) , \\n"" +\000d\000a                ""DIRECTOR int ,\\n"" +\000d\000a                ""FECHA_ALTA datetime ,\\n"" +\000d\000a                ""SALARIO double ,\\n"" +\000d\000a                ""COMISION double ,\\n"" +\000d\000a                ""DEP_NO int ,\\n"" +\000d\000a                ""TELEFONO varchar(15) ,\\n"" +\000d\000a                ""CONSTRAINT FK_EMP_DEP_NO FOREIGN KEY (DEP_NO) REFERENCES departamentos (DEP_NO) on update cascade on delete set null,\\n"" +\000d\000a                ""CONSTRAINT FK_EMP_DIRECTOR FOREIGN KEY (DIRECTOR) REFERENCES empleados (EMP_NO) on update cascade on delete set null\\n"" +\000d\000a                "");\\n"" +\000d\000a                ""\\n"" +\000d\000a                ""INSERT INTO empleados VALUES (7839,'REY','PRESIDENTE',NULL,'1981-11-17 00:00:00',600000,NULL,10,NULL),(7698,'GARRIDO','IdJefe',7839,'1981-05-01 00:00:00',385000,NULL,30,NULL),(7782,'MARTINEZ','IdJefe',7839,'1981-06-09 00:00:00',245000,NULL,10,NULL),(7499,'ALONSO','VENDEDOR',7698,'1981-02-20 00:00:00',140000,40000,30,NULL),(7521,'LOPEZ','EMPLEADO',7782,'1981-05-08 00:00:00',135000,NULL,10,NULL),(7654,'MARTIN','VENDEDOR',7698,'1981-09-28 00:00:00',150000,160000,30,NULL),(7844,'CALVO','VENDEDOR',7698,'1981-09-08 00:00:00',180000,0,30,NULL),(7876,'GIL','ANALISTA',7782,'1982-05-06 00:00:00',335000,NULL,20,NULL),(7900,'JIMENEZ','EMPLEADO',7782,'1983-03-24 00:00:00',140000,NULL,20,NULL),(8998,'CORTES','VENDEDOR',7698,'1999-02-20 00:00:00',180000,NULL,30,NULL),(1000,'TOUCEDA','VENDEDOR',7698,'2007-02-06 00:00:00',100000,0,NULL,NULL);\\n"" +\000d\000a                ""\\n"" +\000d\000a                ""DROP TABLE IF EXISTS clientes;\\n"" +\000d\000a                ""CREATE TABLE clientes (\\n"" +\000d\000a                ""CLIENTE_NO int primary key ,\\n"" +\000d\000a                ""NOMBRE varchar(25) ,\\n"" +\000d\000a                ""LOCALIDAD varchar(14) ,\\n"" +\000d\000a                ""VENDEDOR_NO int ,\\n"" +\000d\000a                ""DEBE double ,\\n"" +\000d\000a                ""HABER double ,\\n"" +\000d\000a                ""LIMITE_CREDITO double ,\\n"" +\000d\000a                ""CONSTRAINT FK_CLI_VENDEDOR_NO FOREIGN KEY (VENDEDOR_NO) REFERENCES empleados (EMP_NO) on update cascade on delete restrict\\n"" +\000d\000a                "");\\n"" +\000d\000a                ""\\n"" +\000d\000a                ""INSERT INTO clientes VALUES (101,'DISTRIBUCIONES GOMEZ','MADRID',7499,0,0,500000),(102,'LOGITRONICA S.L',BARCELONA,7654,0,0,500000),(104,'TALLERES ESTESO S.A.','SEVILLA',7654,0,0,500000),(105,'EDICIONES SANZ','BARCELONA',7499,0,0,500000),(106,'SIGNOLOGIC S.A.','MADRID',7654,0,0,500000),(107,'MARTIN Y ASOCIADOS S.L.','ARAVACA',7844,0,0,1000000),(108,'MANUFACTURAS ALI S.A.','SEVILLA',7654,0,0,500000),(103,'INDUSTRIAS LACTEAS S.A.','LAS ROZAS',7844,0,0,1000000);\\n"" +\000d\000a                ""\\n"" +\000d\000a                ""DROP TABLE IF EXISTS productos;\\n"" +\000d\000a                ""CREATE TABLE productos (\\n"" +\000d\000a                ""PRODUCTO_NO int primary key ,\\n"" +\000d\000a                ""DESCRIPCION varchar(30) ,\\n"" +\000d\000a                ""PRECIO_ACTUAL double ,\\n"" +\000d\000a                ""STOCK_DISPONIBLE double\\n"" +\000d\000a                "");\\n"" +\000d\000a                ""\\n"" +\000d\000a                ""INSERT INTO productos VALUES (10,'MESA DESPACHO MOD. GAVIOTA',55000,50),(20,'SILLA IdJefe MOD. BUFALO',67000,25),(30,'ARMARIO NOGAL DOS PUERTAS',46000,20),(40,'MESA MODELO UNIÓN',34000,15),(50,'ARCHIVADOR CEREZO',105000,20),(60,'CAJA SEGURIDAD MOD B222',28000,15),(70,'DESTRUCTORA DE PAPEL A3',45000,25),(80,'MODULO ORDENADOR MOD. ERGOS',55000,25); \\n"" +\000d\000a                ""\\n"" +\000d\000a                ""DROP TABLE IF EXISTS pedidos;\\n"" +\000d\000a                ""CREATE TABLE pedidos (\\n"" +\000d\000a                ""PEDIDO_NO double primary key,\\n"" +\000d\000a                ""PRODUCTO_NO int , \\n"" +\000d\000a                ""CLIENTE_NO int ,\\n"" +\000d\000a                ""UNIDADES double ,\\n"" +\000d\000a                ""FECHA_PEDIDO datetime ,\\n"" +\000d\000a                ""CONSTRAINT FK_PEDIDOS_CLIENTE_NO FOREIGN KEY (CLIENTE_NO) REFERENCES clientes (CLIENTE_NO) on update cascade on delete restrict,\\n"" +\000d\000a                ""CONSTRAINT FK_PEDIDOS_PRODUCTO_NO FOREIGN KEY (PRODUCTO_NO) REFERENCES productos (PRODUCTO_NO) on update cascade on delete restrict\\n"" +\000d\000a                "");\\n"" +\000d\000a                ""INSERT INTO pedidos VALUES (1000,20,103,3,'1999-10-06 00:00:00'),(1001,50,106,2,'1999-10-06 00:00:00'),(1002,10,101,4,'1999-10-07 00:00:00'),(1003,20,105,4,'1999-10-16 00:00:00'),(1004,40,106,8,'1999-10-20 00:00:00'),(1005,30,105,2,'1999-10-20 00:00:00'),(1006,70,103,3,'1999-11-03 00:00:00'),(1007,50,101,2,'1999-11-06 00:00:00'),(1008,10,106,6,'1999-11-16 00:00:00'),(1009,20,105,2,'1999-11-26 00:00:00'),(1010,40,102,3,'1999-12-08 00:00:00'),(1011,30,106,2,'1999-12-15 00:00:00'),(1012,10,105,3,'1999-12-06 00:00:00'),(1013,30,106,2,'1999-12-06 00:00:00'),(1014,20,101,4,'2000-01-07 00:00:00'),(1015,70,105,4,'2000-01-16 00:00:00'),(1016,30,106,7,'2000-01-18 00:00:00'),(1017,20,105,6,'2000-01-20 00:00:00');"""
+Syntax error in SQL statement "[*]""DROP SCHEMA IF EXISTS empresa_ventas;\\n"" +\000d\000a                ""CREATE SCHEMA IF NOT EXISTS empresa_ventas;\\n"" +\000d\000a                ""USE empresa_ventas;\\n"" +\000d\000a                ""\\n"" +\000d\000a                ""DROP TABLE IF EXISTS departamentos;\\n"" +\000d\000a                ""CREATE TABLE departamentos (\\n"" +\000d\000a                ""DEP_NO int primary key,\\n"" +\000d\000a                ""DNOMBRE varchar(14) ,\\n"" +\000d\000a                ""LOCALIDAD varchar(10)\\n"" +\000d\000a                "") ;\\n"" +\000d\000a                ""\\n"" +\000d\000a                ""INSERT INTO departamentos VALUES (10,'CONTABILIDAD','BARCELONA'),(20,'INVESTIGACION','VALENCIA'),(30,'VENTAS','MADRID'),(40,'PRODUCCION','SEVILLA');\\n"" +\000d\000a                ""\\n"" +\000d\000a                ""DROP TABLE IF EXISTS empleados;\\n"" +\000d\000a                ""CREATE TABLE empleados (\\n"" +\000d\000a                ""EMP_NO int primary key,\\n"" +\000d\000a                ""APELLIDO varchar(8) ,\\n"" +\000d\000a                ""OFICIO varchar(10) , \\n"" +\000d\000a                ""DIRECTOR int ,\\n"" +\000d\000a                ""FECHA_ALTA datetime ,\\n"" +\000d\000a                ""SALARIO double ,\\n"" +\000d\000a                ""COMISION double ,\\n"" +\000d\000a                ""DEP_NO int ,\\n"" +\000d\000a                ""TELEFONO varchar(15) ,\\n"" +\000d\000a                ""CONSTRAINT FK_EMP_DEP_NO FOREIGN KEY (DEP_NO) REFERENCES departamentos (DEP_NO) on update cascade on delete set null,\\n"" +\000d\000a                ""CONSTRAINT FK_EMP_DIRECTOR FOREIGN KEY (DIRECTOR) REFERENCES empleados (EMP_NO) on update cascade on delete set null\\n"" +\000d\000a                "");\\n"" +\000d\000a                ""\\n"" +\000d\000a                ""INSERT INTO empleados VALUES (7839,'REY','PRESIDENTE',NULL,'1981-11-17 00:00:00',600000,NULL,10,NULL),(7698,'GARRIDO','IdJefe',7839,'1981-05-01 00:00:00',385000,NULL,30,NULL),(7782,'MARTINEZ','IdJefe',7839,'1981-06-09 00:00:00',245000,NULL,10,NULL),(7499,'ALONSO','VENDEDOR',7698,'1981-02-20 00:00:00',140000,40000,30,NULL),(7521,'LOPEZ','EMPLEADO',7782,'1981-05-08 00:00:00',135000,NULL,10,NULL),(7654,'MARTIN','VENDEDOR',7698,'1981-09-28 00:00:00',150000,160000,30,NULL),(7844,'CALVO','VENDEDOR',7698,'1981-09-08 00:00:00',180000,0,30,NULL),(7876,'GIL','ANALISTA',7782,'1982-05-06 00:00:00',335000,NULL,20,NULL),(7900,'JIMENEZ','EMPLEADO',7782,'1983-03-24 00:00:00',140000,NULL,20,NULL),(8998,'CORTES','VENDEDOR',7698,'1999-02-20 00:00:00',180000,NULL,30,NULL),(1000,'TOUCEDA','VENDEDOR',7698,'2007-02-06 00:00:00',100000,0,NULL,NULL);\\n"" +\000d\000a                ""\\n"" +\000d\000a                ""DROP TABLE IF EXISTS clientes;\\n"" +\000d\000a                ""CREATE TABLE clientes (\\n"" +\000d\000a                ""CLIENTE_NO int primary key ,\\n"" +\000d\000a                ""NOMBRE varchar(25) ,\\n"" +\000d\000a                ""LOCALIDAD varchar(14) ,\\n"" +\000d\000a                ""VENDEDOR_NO int ,\\n"" +\000d\000a                ""DEBE double ,\\n"" +\000d\000a                ""HABER double ,\\n"" +\000d\000a                ""LIMITE_CREDITO double ,\\n"" +\000d\000a                ""CONSTRAINT FK_CLI_VENDEDOR_NO FOREIGN KEY (VENDEDOR_NO) REFERENCES empleados (EMP_NO) on update cascade on delete restrict\\n"" +\000d\000a                "");\\n"" +\000d\000a                ""\\n"" +\000d\000a                ""INSERT INTO clientes VALUES (101,'DISTRIBUCIONES GOMEZ','MADRID',7499,0,0,500000),(102,'LOGITRONICA S.L',BARCELONA,7654,0,0,500000),(104,'TALLERES ESTESO S.A.','SEVILLA',7654,0,0,500000),(105,'EDICIONES SANZ','BARCELONA',7499,0,0,500000),(106,'SIGNOLOGIC S.A.','MADRID',7654,0,0,500000),(107,'MARTIN Y ASOCIADOS S.L.','ARAVACA',7844,0,0,1000000),(108,'MANUFACTURAS ALI S.A.','SEVILLA',7654,0,0,500000),(103,'INDUSTRIAS LACTEAS S.A.','LAS ROZAS',7844,0,0,1000000);\\n"" +\000d\000a                ""\\n"" +\000d\000a                ""DROP TABLE IF EXISTS productos;\\n"" +\000d\000a                ""CREATE TABLE productos (\\n"" +\000d\000a                ""PRODUCTO_NO int primary key ,\\n"" +\000d\000a                ""DESCRIPCION varchar(30) ,\\n"" +\000d\000a                ""PRECIO_ACTUAL double ,\\n"" +\000d\000a                ""STOCK_DISPONIBLE double\\n"" +\000d\000a                "");\\n"" +\000d\000a                ""\\n"" +\000d\000a                ""INSERT INTO productos VALUES (10,'MESA DESPACHO MOD. GAVIOTA',55000,50),(20,'SILLA IdJefe MOD. BUFALO',67000,25),(30,'ARMARIO NOGAL DOS PUERTAS',46000,20),(40,'MESA MODELO UNIÓN',34000,15),(50,'ARCHIVADOR CEREZO',105000,20),(60,'CAJA SEGURIDAD MOD B222',28000,15),(70,'DESTRUCTORA DE PAPEL A3',45000,25),(80,'MODULO ORDENADOR MOD. ERGOS',55000,25); \\n"" +\000d\000a                ""\\n"" +\000d\000a                ""DROP TABLE IF EXISTS pedidos;\\n"" +\000d\000a                ""CREATE TABLE pedidos (\\n"" +\000d\000a                ""PEDIDO_NO double primary key,\\n"" +\000d\000a                ""PRODUCTO_NO int , \\n"" +\000d\000a                ""CLIENTE_NO int ,\\n"" +\000d\000a                ""UNIDADES double ,\\n"" +\000d\000a                ""FECHA_PEDIDO datetime ,\\n"" +\000d\000a                ""CONSTRAINT FK_PEDIDOS_CLIENTE_NO FOREIGN KEY (CLIENTE_NO) REFERENCES clientes (CLIENTE_NO) on update cascade on delete restrict,\\n"" +\000d\000a                ""CONSTRAINT FK_PEDIDOS_PRODUCTO_NO FOREIGN KEY (PRODUCTO_NO) REFERENCES productos (PRODUCTO_NO) on update cascade on delete restrict\\n"" +\000d\000a                "");\\n"" +\000d\000a                ""INSERT INTO pedidos VALUES (1000,20,103,3,'1999-10-06 00:00:00'),(1001,50,106,2,'1999-10-06 00:00:00'),(1002,10,101,4,'1999-10-07 00:00:00'),(1003,20,105,4,'1999-10-16 00:00:00'),(1004,40,106,8,'1999-10-20 00:00:00'),(1005,30,105,2,'1999-10-20 00:00:00'),(1006,70,103,3,'1999-11-03 00:00:00'),(1007,50,101,2,'1999-11-06 00:00:00'),(1008,10,106,6,'1999-11-16 00:00:00'),(1009,20,105,2,'1999-11-26 00:00:00'),(1010,40,102,3,'1999-12-08 00:00:00'),(1011,30,106,2,'1999-12-15 00:00:00'),(1012,10,105,3,'1999-12-06 00:00:00'),(1013,30,106,2,'1999-12-06 00:00:00'),(1014,20,101,4,'2000-01-07 00:00:00'),(1015,70,105,4,'2000-01-16 00:00:00'),(1016,30,106,7,'2000-01-18 00:00:00'),(1017,20,105,6,'2000-01-20 00:00:00');"""; SQL statement:
+"DROP SCHEMA IF EXISTS empresa_ventas;\n" +
+                "CREATE SCHEMA IF NOT EXISTS empresa_ventas;\n" +
+                "USE empresa_ventas;\n" +
+                "\n" +
+                "DROP TABLE IF EXISTS departamentos;\n" +
+                "CREATE TABLE departamentos (\n" +
+                "DEP_NO int primary key,\n" +
+                "DNOMBRE varchar(14) ,\n" +
+                "LOCALIDAD varchar(10)\n" +
+                ") ;\n" +
+                "\n" +
+                "INSERT INTO departamentos VALUES (10,'CONTABILIDAD','BARCELONA'),(20,'INVESTIGACION','VALENCIA'),(30,'VENTAS','MADRID'),(40,'PRODUCCION','SEVILLA');\n" +
+                "\n" +
+                "DROP TABLE IF EXISTS empleados;\n" +
+                "CREATE TABLE empleados (\n" +
+                "EMP_NO int primary key,\n" +
+                "APELLIDO varchar(8) ,\n" +
+                "OFICIO varchar(10) , \n" +
+                "DIRECTOR int ,\n" +
+                "FECHA_ALTA datetime ,\n" +
+                "SALARIO double ,\n" +
+                "COMISION double ,\n" +
+                "DEP_NO int ,\n" +
+                "TELEFONO varchar(15) ,\n" +
+                "CONSTRAINT FK_EMP_DEP_NO FOREIGN KEY (DEP_NO) REFERENCES departamentos (DEP_NO) on update cascade on delete set null,\n" +
+                "CONSTRAINT FK_EMP_DIRECTOR FOREIGN KEY (DIRECTOR) REFERENCES empleados (EMP_NO) on update cascade on delete set null\n" +
+                ");\n" +
+                "\n" +
+                "INSERT INTO empleados VALUES (7839,'REY','PRESIDENTE',NULL,'1981-11-17 00:00:00',600000,NULL,10,NULL),(7698,'GARRIDO','IdJefe',7839,'1981-05-01 00:00:00',385000,NULL,30,NULL),(7782,'MARTINEZ','IdJefe',7839,'1981-06-09 00:00:00',245000,NULL,10,NULL),(7499,'ALONSO','VENDEDOR',7698,'1981-02-20 00:00:00',140000,40000,30,NULL),(7521,'LOPEZ','EMPLEADO',7782,'1981-05-08 00:00:00',135000,NULL,10,NULL),(7654,'MARTIN','VENDEDOR',7698,'1981-09-28 00:00:00',150000,160000,30,NULL),(7844,'CALVO','VENDEDOR',7698,'1981-09-08 00:00:00',180000,0,30,NULL),(7876,'GIL','ANALISTA',7782,'1982-05-06 00:00:00',335000,NULL,20,NULL),(7900,'JIMENEZ','EMPLEADO',7782,'1983-03-24 00:00:00',140000,NULL,20,NULL),(8998,'CORTES','VENDEDOR',7698,'1999-02-20 00:00:00',180000,NULL,30,NULL),(1000,'TOUCEDA','VENDEDOR',7698,'2007-02-06 00:00:00',100000,0,NULL,NULL);\n" +
+                "\n" +
+                "DROP TABLE IF EXISTS clientes;\n" +
+                "CREATE TABLE clientes (\n" +
+                "CLIENTE_NO int primary key ,\n" +
+                "NOMBRE varchar(25) ,\n" +
+                "LOCALIDAD varchar(14) ,\n" +
+                "VENDEDOR_NO int ,\n" +
+                "DEBE double ,\n" +
+                "HABER double ,\n" +
+                "LIMITE_CREDITO double ,\n" +
+                "CONSTRAINT FK_CLI_VENDEDOR_NO FOREIGN KEY (VENDEDOR_NO) REFERENCES empleados (EMP_NO) on update cascade on delete restrict\n" +
+                ");\n" +
+                "\n" +
+                "INSERT INTO clientes VALUES (101,'DISTRIBUCIONES GOMEZ','MADRID',7499,0,0,500000),(102,'LOGITRONICA S.L',BARCELONA,7654,0,0,500000),(104,'TALLERES ESTESO S.A.','SEVILLA',7654,0,0,500000),(105,'EDICIONES SANZ','BARCELONA',7499,0,0,500000),(106,'SIGNOLOGIC S.A.','MADRID',7654,0,0,500000),(107,'MARTIN Y ASOCIADOS S.L.','ARAVACA',7844,0,0,1000000),(108,'MANUFACTURAS ALI S.A.','SEVILLA',7654,0,0,500000),(103,'INDUSTRIAS LACTEAS S.A.','LAS ROZAS',7844,0,0,1000000);\n" +
+                "\n" +
+                "DROP TABLE IF EXISTS productos;\n" +
+                "CREATE TABLE productos (\n" +
+                "PRODUCTO_NO int primary key ,\n" +
+                "DESCRIPCION varchar(30) ,\n" +
+                "PRECIO_ACTUAL double ,\n" +
+                "STOCK_DISPONIBLE double\n" +
+                ");\n" +
+                "\n" +
+                "INSERT INTO productos VALUES (10,'MESA DESPACHO MOD. GAVIOTA',55000,50),(20,'SILLA IdJefe MOD. BUFALO',67000,25),(30,'ARMARIO NOGAL DOS PUERTAS',46000,20),(40,'MESA MODELO UNIÓN',34000,15),(50,'ARCHIVADOR CEREZO',105000,20),(60,'CAJA SEGURIDAD MOD B222',28000,15),(70,'DESTRUCTORA DE PAPEL A3',45000,25),(80,'MODULO ORDENADOR MOD. ERGOS',55000,25); \n" +
+                "\n" +
+                "DROP TABLE IF EXISTS pedidos;\n" +
+                "CREATE TABLE pedidos (\n" +
+                "PEDIDO_NO double primary key,\n" +
+                "PRODUCTO_NO int , \n" +
+                "CLIENTE_NO int ,\n" +
+                "UNIDADES double ,\n" +
+                "FECHA_PEDIDO datetime ,\n" +
+                "CONSTRAINT FK_PEDIDOS_CLIENTE_NO FOREIGN KEY (CLIENTE_NO) REFERENCES clientes (CLIENTE_NO) on update cascade on delete restrict,\n" +
+                "CONSTRAINT FK_PEDIDOS_PRODUCTO_NO FOREIGN KEY (PRODUCTO_NO) REFERENCES productos (PRODUCTO_NO) on update cascade on delete restrict\n" +
+                ");\n" +
+                "INSERT INTO pedidos VALUES (1000,20,103,3,'1999-10-06 00:00:00'),(1001,50,106,2,'1999-10-06 00:00:00'),(1002,10,101,4,'1999-10-07 00:00:00'),(1003,20,105,4,'1999-10-16 00:00:00'),(1004,40,106,8,'1999-10-20 00:00:00'),(1005,30,105,2,'1999-10-20 00:00:00'),(1006,70,103,3,'1999-11-03 00:00:00'),(1007,50,101,2,'1999-11-06 00:00:00'),(1008,10,106,6,'1999-11-16 00:00:00'),(1009,20,105,2,'1999-11-26 00:00:00'),(1010,40,102,3,'1999-12-08 00:00:00'),(1011,30,106,2,'1999-12-15 00:00:00'),(1012,10,105,3,'1999-12-06 00:00:00'),(1013,30,106,2,'1999-12-06 00:00:00'),(1014,20,101,4,'2000-01-07 00:00:00'),(1015,70,105,4,'2000-01-16 00:00:00'),(1016,30,106,7,'2000-01-18 00:00:00'),(1017,20,105,6,'2000-01-20 00:00:00');" [42000-252]
+2026-11-02 14:08:26.054511+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLNonTransientException: Tipo de dato desconocido : "DATETIME"
+Unknown data type: "DATETIME"; SQL statement:
+CREATE TABLE empleados (
+    EMP_NO int primary key,
+    APELLIDO varchar(8),
+    OFICIO varchar(10), 
+    DIRECTOR int,
+    FECHA_ALTA datetime,
+    SALARIO double,
+    COMISION double,
+    DEP_NO int,
+    TELEFONO varchar(15),
+    CONSTRAINT FK_EMP_DEP_NO FOREIGN KEY (DEP_NO) REFERENCES departamentos (DEP_NO) on update cascade on delete set null,
+    CONSTRAINT FK_EMP_DIRECTOR FOREIGN KEY (DIRECTOR) REFERENCES empleados (EMP_NO) on update cascade on delete set null
+) [50004-252]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.command.Parser.readIfDataType1(Parser.java:5908)
+	at org.h2.command.Parser.readIfDataType(Parser.java:5739)
+	at org.h2.command.Parser.parseColumnWithType(Parser.java:5721)
+	at org.h2.command.Parser.parseColumnForTable(Parser.java:5600)
+	at org.h2.command.Parser.parseTableColumnDefinition(Parser.java:8983)
+	at org.h2.command.Parser.parseCreateTable(Parser.java:8926)
+	at org.h2.command.Parser.parseCreate(Parser.java:6483)
+	at org.h2.command.Parser.parsePrepared(Parser.java:648)
+	at org.h2.command.Parser.parse(Parser.java:584)
+	at org.h2.command.Parser.parse(Parser.java:559)
+	at org.h2.command.Parser.prepareCommand(Parser.java:487)
+	at org.h2.engine.SessionLocal.prepareLocal(SessionLocal.java:648)
+	at org.h2.engine.SessionLocal.prepareCommand(SessionLocal.java:564)
+	at org.h2.jdbc.JdbcConnection.prepareCommand(JdbcConnection.java:1161)
+	at org.h2.jdbc.JdbcStatement.executeInternal(JdbcStatement.java:245)
+	at org.h2.jdbc.JdbcStatement.execute(JdbcStatement.java:231)
+	at org.h2.server.web.WebApp.getResult(WebApp.java:1344)
+	at org.h2.server.web.WebApp.query(WebApp.java:1142)
+	at org.h2.server.web.WebApp$1.next(WebApp.java:1108)
+	at org.h2.server.web.WebApp$1.next(WebApp.java:1095)
+	at org.h2.server.web.WebThread.process(WebThread.java:190)
+	at org.h2.server.web.WebThread.run(WebThread.java:103)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-11-02 14:08:26.057267+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "EMPLEADOS" no encontrada
+Table "EMPLEADOS" not found; SQL statement:
+INSERT INTO empleados VALUES 
+(7839,'REY','PRESIDENTE',NULL,'1981-11-17 00:00:00',600000,NULL,10,NULL),
+(7698,'GARRIDO','IdJefe',7839,'1981-05-01 00:00:00',385000,NULL,30,NULL),
+(7782,'MARTINEZ','IdJefe',7839,'1981-06-09 00:00:00',245000,NULL,10,NULL),
+(7499,'ALONSO','VENDEDOR',7698,'1981-02-20 00:00:00',140000,40000,30,NULL),
+(7521,'LOPEZ','EMPLEADO',7782,'1981-05-08 00:00:00',135000,NULL,10,NULL),
+(7654,'MARTIN','VENDEDOR',7698,'1981-09-28 00:00:00',150000,160000,30,NULL),
+(7844,'CALVO','VENDEDOR',7698,'1981-09-08 00:00:00',180000,0,30,NULL),
+(7876,'GIL','ANALISTA',7782,'1982-05-06 00:00:00',335000,NULL,20,NULL),
+(7900,'JIMENEZ','EMPLEADO',7782,'1983-03-24 00:00:00',140000,NULL,20,NULL),
+(8998,'CORTES','VENDEDOR',7698,'1999-02-20 00:00:00',180000,NULL,30,NULL),
+(1000,'TOUCEDA','VENDEDOR',7698,'2007-02-06 00:00:00',100000,0,NULL,NULL) [42102-252]
+2026-11-02 14:08:26.060755+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "EMPLEADOS" no encontrada
+Table "EMPLEADOS" not found; SQL statement:
+CREATE TABLE clientes (
+    CLIENTE_NO int primary key,
+    NOMBRE varchar(25),
+    LOCALIDAD varchar(14),
+    VENDEDOR_NO int,
+    DEBE double,
+    HABER double,
+    LIMITE_CREDITO double,
+    CONSTRAINT FK_CLI_VENDEDOR_NO FOREIGN KEY (VENDEDOR_NO) REFERENCES empleados (EMP_NO) on update cascade on delete restrict
+) [42102-252]
+2026-11-02 14:08:26.060755+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "CLIENTES" no encontrada
+Table "CLIENTES" not found; SQL statement:
+INSERT INTO clientes VALUES 
+(101,'DISTRIBUCIONES GOMEZ','MADRID',7499,0,0,500000),
+(102,'LOGITRONICA S.L','BARCELONA',7654,0,0,500000),
+(104,'TALLERES ESTESO S.A.','SEVILLA',7654,0,0,500000),
+(105,'EDICIONES SANZ','BARCELONA',7499,0,0,500000),
+(106,'SIGNOLOGIC S.A.','MADRID',7654,0,0,500000),
+(107,'MARTIN Y ASOCIADOS S.L.','ARAVACA',7844,0,0,1000000),
+(108,'MANUFACTURAS ALI S.A.','SEVILLA',7654,0,0,500000),
+(103,'INDUSTRIAS LACTEAS S.A.','LAS ROZAS',7844,0,0,1000000) [42102-252]
+2026-11-02 14:08:26.069253+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLNonTransientException: Tipo de dato desconocido : "DATETIME"
+Unknown data type: "DATETIME"; SQL statement:
+CREATE TABLE pedidos (
+    PEDIDO_NO double primary key,
+    PRODUCTO_NO int, 
+    CLIENTE_NO int,
+    UNIDADES double,
+    FECHA_PEDIDO datetime,
+    CONSTRAINT FK_PEDIDOS_CLIENTE_NO FOREIGN KEY (CLIENTE_NO) REFERENCES clientes (CLIENTE_NO) on update cascade on delete restrict,
+    CONSTRAINT FK_PEDIDOS_PRODUCTO_NO FOREIGN KEY (PRODUCTO_NO) REFERENCES productos (PRODUCTO_NO) on update cascade on delete restrict
+) [50004-252]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.command.Parser.readIfDataType1(Parser.java:5908)
+	at org.h2.command.Parser.readIfDataType(Parser.java:5739)
+	at org.h2.command.Parser.parseColumnWithType(Parser.java:5721)
+	at org.h2.command.Parser.parseColumnForTable(Parser.java:5600)
+	at org.h2.command.Parser.parseTableColumnDefinition(Parser.java:8983)
+	at org.h2.command.Parser.parseCreateTable(Parser.java:8926)
+	at org.h2.command.Parser.parseCreate(Parser.java:6483)
+	at org.h2.command.Parser.parsePrepared(Parser.java:648)
+	at org.h2.command.Parser.parse(Parser.java:584)
+	at org.h2.command.Parser.parse(Parser.java:559)
+	at org.h2.command.Parser.prepareCommand(Parser.java:487)
+	at org.h2.engine.SessionLocal.prepareLocal(SessionLocal.java:648)
+	at org.h2.engine.SessionLocal.prepareCommand(SessionLocal.java:564)
+	at org.h2.jdbc.JdbcConnection.prepareCommand(JdbcConnection.java:1161)
+	at org.h2.jdbc.JdbcStatement.executeInternal(JdbcStatement.java:245)
+	at org.h2.jdbc.JdbcStatement.execute(JdbcStatement.java:231)
+	at org.h2.server.web.WebApp.getResult(WebApp.java:1344)
+	at org.h2.server.web.WebApp.query(WebApp.java:1142)
+	at org.h2.server.web.WebApp$1.next(WebApp.java:1108)
+	at org.h2.server.web.WebApp$1.next(WebApp.java:1095)
+	at org.h2.server.web.WebThread.process(WebThread.java:190)
+	at org.h2.server.web.WebThread.run(WebThread.java:103)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-11-02 14:08:26.072254+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "PEDIDOS" no encontrada
+Table "PEDIDOS" not found; SQL statement:
+INSERT INTO pedidos VALUES 
+(1000,20,103,3,'1999-10-06 00:00:00'),
+(1001,50,106,2,'1999-10-06 00:00:00'),
+(1002,10,101,4,'1999-10-07 00:00:00'),
+(1003,20,105,4,'1999-10-16 00:00:00'),
+(1004,40,106,8,'1999-10-20 00:00:00'),
+(1005,30,105,2,'1999-10-20 00:00:00'),
+(1006,70,103,3,'1999-11-03 00:00:00'),
+(1007,50,101,2,'1999-11-06 00:00:00'),
+(1008,10,106,6,'1999-11-16 00:00:00'),
+(1009,20,105,2,'1999-11-26 00:00:00'),
+(1010,40,102,3,'1999-12-08 00:00:00'),
+(1011,30,106,2,'1999-12-15 00:00:00'),
+(1012,10,105,3,'1999-12-06 00:00:00'),
+(1013,30,106,2,'1999-12-06 00:00:00'),
+(1014,20,101,4,'2000-01-07 00:00:00'),
+(1015,70,105,4,'2000-01-16 00:00:00'),
+(1016,30,106,7,'2000-01-18 00:00:00'),
+(1017,20,105,6,'2000-01-20 00:00:00') [42102-252]
+2026-11-02 14:08:57.845061+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "DROP [*]DATABASE IF EXISTS empresa_ventas"; se esperaba "TABLE, INDEX, USER, SEQUENCE, CONSTANT, TRIGGER, MATERIALIZED, VIEW, ROLE, ALIAS, SCHEMA, ALL OBJECTS, DOMAIN, TYPE, AGGREGATE, SYNONYM"
+Syntax error in SQL statement "DROP [*]DATABASE IF EXISTS empresa_ventas"; expected "TABLE, INDEX, USER, SEQUENCE, CONSTANT, TRIGGER, MATERIALIZED, VIEW, ROLE, ALIAS, SCHEMA, ALL OBJECTS, DOMAIN, TYPE, AGGREGATE, SYNONYM"; SQL statement:
+DROP DATABASE IF EXISTS empresa_ventas [42001-252]
+2026-11-02 14:08:57.846119+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "CREATE [*]DATABASE IF NOT EXISTS empresa_ventas"; se esperaba "OR REPLACE, FORCE, VIEW, MATERIALIZED, ALIAS, SEQUENCE, USER, TRIGGER, ROLE, SCHEMA, CONSTANT, DOMAIN, TYPE, AGGREGATE, LINKED, MEMORY, CACHED, LOCAL TEMPORARY, GLOBAL TEMPORARY, TEMPORARY, TABLE, SYNONYM, UNIQUE, SPATIAL, INDEX"
+Syntax error in SQL statement "CREATE [*]DATABASE IF NOT EXISTS empresa_ventas"; expected "OR REPLACE, FORCE, VIEW, MATERIALIZED, ALIAS, SEQUENCE, USER, TRIGGER, ROLE, SCHEMA, CONSTANT, DOMAIN, TYPE, AGGREGATE, LINKED, MEMORY, CACHED, LOCAL TEMPORARY, GLOBAL TEMPORARY, TEMPORARY, TABLE, SYNONYM, UNIQUE, SPATIAL, INDEX"; SQL statement:
+CREATE DATABASE IF NOT EXISTS empresa_ventas [42001-252]
+2026-11-02 14:08:57.849826+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLNonTransientException: Tipo de dato desconocido : "DATETIME"
+Unknown data type: "DATETIME"; SQL statement:
+CREATE TABLE empleados (
+EMP_NO int primary key,
+APELLIDO varchar(8) ,
+OFICIO varchar(10) ,
+DIRECTOR int ,
+FECHA_ALTA datetime ,
+SALARIO double ,
+COMISION double ,
+DEP_NO int ,
+TELEFONO varchar(15) ,
+CONSTRAINT FK_EMP_DEP_NO FOREIGN KEY (DEP_NO) REFERENCES departamentos (DEP_NO) on update cascade on delete set null,
+CONSTRAINT FK_EMP_DIRECTOR FOREIGN KEY (DIRECTOR) REFERENCES empleados (EMP_NO) on update cascade on delete set null
+) [50004-252]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.command.Parser.readIfDataType1(Parser.java:5908)
+	at org.h2.command.Parser.readIfDataType(Parser.java:5739)
+	at org.h2.command.Parser.parseColumnWithType(Parser.java:5721)
+	at org.h2.command.Parser.parseColumnForTable(Parser.java:5600)
+	at org.h2.command.Parser.parseTableColumnDefinition(Parser.java:8983)
+	at org.h2.command.Parser.parseCreateTable(Parser.java:8926)
+	at org.h2.command.Parser.parseCreate(Parser.java:6483)
+	at org.h2.command.Parser.parsePrepared(Parser.java:648)
+	at org.h2.command.Parser.parse(Parser.java:584)
+	at org.h2.command.Parser.parse(Parser.java:559)
+	at org.h2.command.Parser.prepareCommand(Parser.java:487)
+	at org.h2.engine.SessionLocal.prepareLocal(SessionLocal.java:648)
+	at org.h2.engine.SessionLocal.prepareCommand(SessionLocal.java:564)
+	at org.h2.jdbc.JdbcConnection.prepareCommand(JdbcConnection.java:1161)
+	at org.h2.jdbc.JdbcStatement.executeInternal(JdbcStatement.java:245)
+	at org.h2.jdbc.JdbcStatement.execute(JdbcStatement.java:231)
+	at org.h2.server.web.WebApp.getResult(WebApp.java:1344)
+	at org.h2.server.web.WebApp.query(WebApp.java:1142)
+	at org.h2.server.web.WebApp$1.next(WebApp.java:1108)
+	at org.h2.server.web.WebApp$1.next(WebApp.java:1095)
+	at org.h2.server.web.WebThread.process(WebThread.java:190)
+	at org.h2.server.web.WebThread.run(WebThread.java:103)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-11-02 14:08:57.852846+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "EMPLEADOS" no encontrada
+Table "EMPLEADOS" not found; SQL statement:
+INSERT INTO empleados VALUES (7839,'REY','PRESIDENTE',NULL,'1981-11-17 00:00:00',600000,NULL,10,NULL),(7698,'GARRIDO','IdJefe',7839,'1981-05-01 00:00:00',385000,NULL,30,NULL),(7782,'MARTINEZ','IdJefe',7839,'1981-06-09 00:00:00',245000,NULL,10,NULL),(7499,'ALONSO','VENDEDOR',7698,'1981-02-20 00:00:00',140000,40000,30,NULL),(7521,'LOPEZ','EMPLEADO',7782,'1981-05-08 00:00:00',135000,NULL,10,NULL),(7654,'MARTIN','VENDEDOR',7698,'1981-09-28 00:00:00',150000,160000,30,NULL),(7844,'CALVO','VENDEDOR',7698,'1981-09-08 00:00:00',180000,0,30,NULL),(7876,'GIL','ANALISTA',7782,'1982-05-06 00:00:00',335000,NULL,20,NULL),(7900,'JIMENEZ','EMPLEADO',7782,'1983-03-24 00:00:00',140000,NULL,20,NULL),(8998,'CORTES','VENDEDOR',7698,'1999-02-20 00:00:00',180000,NULL,30,NULL),(1000,'TOUCEDA','VENDEDOR',7698,'2007-02-06 00:00:00',100000,0,NULL,NULL) [42102-252]
+2026-11-02 14:08:57.855331+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "EMPLEADOS" no encontrada
+Table "EMPLEADOS" not found; SQL statement:
+CREATE TABLE clientes (
+CLIENTE_NO int primary key ,
+NOMBRE varchar(25) ,
+LOCALIDAD varchar(14) ,
+VENDEDOR_NO int ,
+DEBE double ,
+HABER double ,
+LIMITE_CREDITO double ,
+CONSTRAINT FK_CLI_VENDEDOR_NO FOREIGN KEY (VENDEDOR_NO) REFERENCES empleados (EMP_NO) on update cascade on delete restrict
+) [42102-252]
+2026-11-02 14:08:57.855331+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "CLIENTES" no encontrada
+Table "CLIENTES" not found; SQL statement:
+INSERT INTO clientes VALUES (101,'DISTRIBUCIONES GOMEZ','MADRID',7499,0,0,500000),(102,'LOGITRONICA S.L','BARCELONA',7654,0,0,500000),(104,'TALLERES ESTESO S.A.','SEVILLA',7654,0,0,500000),(105,'EDICIONES SANZ','BARCELONA',7499,0,0,500000),(106,'SIGNOLOGIC S.A.','MADRID',7654,0,0,500000),(107,'MARTIN Y ASOCIADOS S.L.','ARAVACA',7844,0,0,1000000),(108,'MANUFACTURAS ALI S.A.','SEVILLA',7654,0,0,500000),(103,'INDUSTRIAS LACTEAS S.A.','LAS ROZAS',7844,0,0,1000000) [42102-252]
+2026-11-02 14:08:57.861394+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLNonTransientException: Tipo de dato desconocido : "DATETIME"
+Unknown data type: "DATETIME"; SQL statement:
+CREATE TABLE pedidos (
+PEDIDO_NO double primary key,
+PRODUCTO_NO int ,
+CLIENTE_NO int ,
+UNIDADES double ,
+FECHA_PEDIDO datetime ,
+CONSTRAINT FK_PEDIDOS_CLIENTE_NO FOREIGN KEY (CLIENTE_NO) REFERENCES clientes (CLIENTE_NO) on update cascade on delete restrict,
+CONSTRAINT FK_PEDIDOS_PRODUCTO_NO FOREIGN KEY (PRODUCTO_NO) REFERENCES productos (PRODUCTO_NO) on update cascade on delete restrict
+) [50004-252]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.command.Parser.readIfDataType1(Parser.java:5908)
+	at org.h2.command.Parser.readIfDataType(Parser.java:5739)
+	at org.h2.command.Parser.parseColumnWithType(Parser.java:5721)
+	at org.h2.command.Parser.parseColumnForTable(Parser.java:5600)
+	at org.h2.command.Parser.parseTableColumnDefinition(Parser.java:8983)
+	at org.h2.command.Parser.parseCreateTable(Parser.java:8926)
+	at org.h2.command.Parser.parseCreate(Parser.java:6483)
+	at org.h2.command.Parser.parsePrepared(Parser.java:648)
+	at org.h2.command.Parser.parse(Parser.java:584)
+	at org.h2.command.Parser.parse(Parser.java:559)
+	at org.h2.command.Parser.prepareCommand(Parser.java:487)
+	at org.h2.engine.SessionLocal.prepareLocal(SessionLocal.java:648)
+	at org.h2.engine.SessionLocal.prepareCommand(SessionLocal.java:564)
+	at org.h2.jdbc.JdbcConnection.prepareCommand(JdbcConnection.java:1161)
+	at org.h2.jdbc.JdbcStatement.executeInternal(JdbcStatement.java:245)
+	at org.h2.jdbc.JdbcStatement.execute(JdbcStatement.java:231)
+	at org.h2.server.web.WebApp.getResult(WebApp.java:1344)
+	at org.h2.server.web.WebApp.query(WebApp.java:1142)
+	at org.h2.server.web.WebApp$1.next(WebApp.java:1108)
+	at org.h2.server.web.WebApp$1.next(WebApp.java:1095)
+	at org.h2.server.web.WebThread.process(WebThread.java:190)
+	at org.h2.server.web.WebThread.run(WebThread.java:103)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-11-02 14:08:57.861394+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "PEDIDOS" no encontrada
+Table "PEDIDOS" not found; SQL statement:
+INSERT INTO pedidos VALUES (1000,20,103,3,'1999-10-06 00:00:00'),(1001,50,106,2,'1999-10-06 00:00:00'),(1002,10,101,4,'1999-10-07 00:00:00'),(1003,20,105,4,'1999-10-16 00:00:00'),(1004,40,106,8,'1999-10-20 00:00:00'),(1005,30,105,2,'1999-10-20 00:00:00'),(1006,70,103,3,'1999-11-03 00:00:00'),(1007,50,101,2,'1999-11-06 00:00:00'),(1008,10,106,6,'1999-11-16 00:00:00'),(1009,20,105,2,'1999-11-26 00:00:00'),(1010,40,102,3,'1999-12-08 00:00:00'),(1011,30,106,2,'1999-12-15 00:00:00'),(1012,10,105,3,'1999-12-06 00:00:00'),(1013,30,106,2,'1999-12-06 00:00:00'),(1014,20,101,4,'2000-01-07 00:00:00'),(1015,70,105,4,'2000-01-16 00:00:00'),(1016,30,106,7,'2000-01-18 00:00:00'),(1017,20,105,6,'2000-01-20 00:00:00') [42102-252]
+2026-11-02 14:09:39.866620+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Imposible eliminar "EMPRESA_VENTAS" debido a que "PRODUCTOS, DEPARTAMENTOS, PRIMARY_KEY_6, PRIMARY_KEY_8, CONSTRAINT_6, CONSTRAINT_8" depende de él.
+Cannot drop "EMPRESA_VENTAS" because "PRODUCTOS, DEPARTAMENTOS, PRIMARY_KEY_6, PRIMARY_KEY_8, CONSTRAINT_6, CONSTRAINT_8" depends on it; SQL statement:
+DROP SCHEMA IF EXISTS empresa_ventas [90107-252]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:644)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.command.ddl.DropSchema.update(DropSchema.java:62)
+	at org.h2.command.CommandContainer.update(CommandContainer.java:139)
+	at org.h2.command.Command.executeUpdate(Command.java:307)
+	at org.h2.command.Command.executeUpdate(Command.java:251)
+	at org.h2.jdbc.JdbcStatement.executeInternal(JdbcStatement.java:262)
+	at org.h2.jdbc.JdbcStatement.execute(JdbcStatement.java:231)
+	at org.h2.server.web.WebApp.getResult(WebApp.java:1344)
+	at org.h2.server.web.WebApp.query(WebApp.java:1142)
+	at org.h2.server.web.WebApp$1.next(WebApp.java:1108)
+	at org.h2.server.web.WebApp$1.next(WebApp.java:1095)
+	at org.h2.server.web.WebThread.process(WebThread.java:190)
+	at org.h2.server.web.WebThread.run(WebThread.java:103)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-11-02 14:10:48.536103+01:00 database: flush
+org.h2.message.DbException: Error General : "org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]"
+General error: "org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]" [50000-252]
+	at org.h2.message.DbException.get(DbException.java:212)
+	at org.h2.message.DbException.convert(DbException.java:407)
+	at org.h2.mvstore.db.Store.lambda$new$0(Store.java:123)
+	at org.h2.mvstore.MVStore.handleException(MVStore.java:1693)
+	at org.h2.mvstore.MVStore.panic(MVStore.java:521)
+	at org.h2.mvstore.MVStore.<init>(MVStore.java:298)
+	at org.h2.mvstore.MVStore$Builder.open(MVStore.java:2193)
+	at org.h2.mvstore.db.Store.<init>(Store.java:140)
+	at org.h2.engine.Database.<init>(Database.java:328)
+	at org.h2.engine.Engine.openSession(Engine.java:92)
+	at org.h2.engine.Engine.openSession(Engine.java:222)
+	at org.h2.engine.Engine.createSession(Engine.java:201)
+	at org.h2.engine.SessionRemote.connectEmbeddedOrServer(SessionRemote.java:350)
+	at org.h2.jdbc.JdbcConnection.<init>(JdbcConnection.java:124)
+	at org.h2.Driver.connect(Driver.java:59)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:613)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:199)
+	at main.main(main.java:9)
+Caused by: org.h2.jdbc.JdbcSQLNonTransientException: Error General : "org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]"
+General error: "org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]" [50000-252]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	... 18 more
+Caused by: org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]
+	at org.h2.mvstore.DataUtils.newMVStoreException(DataUtils.java:998)
+	at org.h2.mvstore.SingleFileStore.lockFileChannel(SingleFileStore.java:143)
+	at org.h2.mvstore.SingleFileStore.open(SingleFileStore.java:117)
+	at org.h2.mvstore.SingleFileStore.open(SingleFileStore.java:81)
+	at org.h2.mvstore.MVStore.<init>(MVStore.java:293)
+	... 12 more
+2026-11-02 14:13:19.160399+01:00 database: flush
+org.h2.message.DbException: Error General : "org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]"
+General error: "org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]" [50000-252]
+	at org.h2.message.DbException.get(DbException.java:212)
+	at org.h2.message.DbException.convert(DbException.java:407)
+	at org.h2.mvstore.db.Store.lambda$new$0(Store.java:123)
+	at org.h2.mvstore.MVStore.handleException(MVStore.java:1693)
+	at org.h2.mvstore.MVStore.panic(MVStore.java:521)
+	at org.h2.mvstore.MVStore.<init>(MVStore.java:298)
+	at org.h2.mvstore.MVStore$Builder.open(MVStore.java:2193)
+	at org.h2.mvstore.db.Store.<init>(Store.java:140)
+	at org.h2.engine.Database.<init>(Database.java:328)
+	at org.h2.engine.Engine.openSession(Engine.java:92)
+	at org.h2.engine.Engine.openSession(Engine.java:222)
+	at org.h2.engine.Engine.createSession(Engine.java:201)
+	at org.h2.engine.SessionRemote.connectEmbeddedOrServer(SessionRemote.java:350)
+	at org.h2.jdbc.JdbcConnection.<init>(JdbcConnection.java:124)
+	at org.h2.Driver.connect(Driver.java:59)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:613)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:199)
+	at main.main(main.java:13)
+Caused by: org.h2.jdbc.JdbcSQLNonTransientException: Error General : "org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]"
+General error: "org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]" [50000-252]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	... 18 more
+Caused by: org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]
+	at org.h2.mvstore.DataUtils.newMVStoreException(DataUtils.java:998)
+	at org.h2.mvstore.SingleFileStore.lockFileChannel(SingleFileStore.java:143)
+	at org.h2.mvstore.SingleFileStore.open(SingleFileStore.java:117)
+	at org.h2.mvstore.SingleFileStore.open(SingleFileStore.java:81)
+	at org.h2.mvstore.MVStore.<init>(MVStore.java:293)
+	... 12 more
+2026-11-02 14:13:50.376876+01:00 database: flush
+org.h2.message.DbException: Error General : "org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]"
+General error: "org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]" [50000-252]
+	at org.h2.message.DbException.get(DbException.java:212)
+	at org.h2.message.DbException.convert(DbException.java:407)
+	at org.h2.mvstore.db.Store.lambda$new$0(Store.java:123)
+	at org.h2.mvstore.MVStore.handleException(MVStore.java:1693)
+	at org.h2.mvstore.MVStore.panic(MVStore.java:521)
+	at org.h2.mvstore.MVStore.<init>(MVStore.java:298)
+	at org.h2.mvstore.MVStore$Builder.open(MVStore.java:2193)
+	at org.h2.mvstore.db.Store.<init>(Store.java:140)
+	at org.h2.engine.Database.<init>(Database.java:328)
+	at org.h2.engine.Engine.openSession(Engine.java:92)
+	at org.h2.engine.Engine.openSession(Engine.java:222)
+	at org.h2.engine.Engine.createSession(Engine.java:201)
+	at org.h2.engine.SessionRemote.connectEmbeddedOrServer(SessionRemote.java:350)
+	at org.h2.jdbc.JdbcConnection.<init>(JdbcConnection.java:124)
+	at org.h2.Driver.connect(Driver.java:59)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:613)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:199)
+	at main.main(main.java:13)
+Caused by: org.h2.jdbc.JdbcSQLNonTransientException: Error General : "org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]"
+General error: "org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]" [50000-252]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	... 18 more
+Caused by: org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]
+	at org.h2.mvstore.DataUtils.newMVStoreException(DataUtils.java:998)
+	at org.h2.mvstore.SingleFileStore.lockFileChannel(SingleFileStore.java:143)
+	at org.h2.mvstore.SingleFileStore.open(SingleFileStore.java:117)
+	at org.h2.mvstore.SingleFileStore.open(SingleFileStore.java:81)
+	at org.h2.mvstore.MVStore.<init>(MVStore.java:293)
+	... 12 more
+2026-11-02 14:14:17.844476+01:00 database: flush
+org.h2.message.DbException: Error General : "org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]"
+General error: "org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]" [50000-252]
+	at org.h2.message.DbException.get(DbException.java:212)
+	at org.h2.message.DbException.convert(DbException.java:407)
+	at org.h2.mvstore.db.Store.lambda$new$0(Store.java:123)
+	at org.h2.mvstore.MVStore.handleException(MVStore.java:1693)
+	at org.h2.mvstore.MVStore.panic(MVStore.java:521)
+	at org.h2.mvstore.MVStore.<init>(MVStore.java:298)
+	at org.h2.mvstore.MVStore$Builder.open(MVStore.java:2193)
+	at org.h2.mvstore.db.Store.<init>(Store.java:140)
+	at org.h2.engine.Database.<init>(Database.java:328)
+	at org.h2.engine.Engine.openSession(Engine.java:92)
+	at org.h2.engine.Engine.openSession(Engine.java:222)
+	at org.h2.engine.Engine.createSession(Engine.java:201)
+	at org.h2.engine.SessionRemote.connectEmbeddedOrServer(SessionRemote.java:350)
+	at org.h2.jdbc.JdbcConnection.<init>(JdbcConnection.java:124)
+	at org.h2.Driver.connect(Driver.java:59)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:613)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:199)
+	at main.main(main.java:19)
+Caused by: org.h2.jdbc.JdbcSQLNonTransientException: Error General : "org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]"
+General error: "org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]" [50000-252]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	... 18 more
+Caused by: org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]
+	at org.h2.mvstore.DataUtils.newMVStoreException(DataUtils.java:998)
+	at org.h2.mvstore.SingleFileStore.lockFileChannel(SingleFileStore.java:143)
+	at org.h2.mvstore.SingleFileStore.open(SingleFileStore.java:117)
+	at org.h2.mvstore.SingleFileStore.open(SingleFileStore.java:81)
+	at org.h2.mvstore.MVStore.<init>(MVStore.java:293)
+	... 12 more
+2026-11-02 14:14:55.975316+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "empleados" no encontrada
+Table "empleados" not found; SQL statement:
+SELECT EMP_NO, APELLIDO, OFICIO, SALARIO, DEP_NO FROM empleados [42102-252]
+2026-11-03 09:26:08.779616+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "empleados" no encontrada
+Table "empleados" not found; SQL statement:
+SELECT EMP_NO, APELLIDO, OFICIO, SALARIO, DEP_NO FROM empleados [42102-252]
+2026-11-03 09:27:36.907370+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "EPLEADOS" no encontrada
+Table "EPLEADOS" not found; SQL statement:
+SELECT * FROM EPLEADOS [42102-252]
+2026-11-03 09:27:41.227276+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "EMPLEADOS" no encontrada
+Table "EMPLEADOS" not found; SQL statement:
+SELECT * FROM EMPLEADOS [42102-252]
+2026-11-03 09:27:54.791444+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "EMPLEADOS" no encontrada
+Table "EMPLEADOS" not found; SQL statement:
+SELECT * FROM EMPLEADOS [42102-252]
+2026-11-03 09:28:01.366543+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "EMPLEADOS" no encontrada
+Table "EMPLEADOS" not found; SQL statement:
+SELECT * FROM EMPLEADOS [42102-252]
+2026-11-03 09:28:07.462949+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "EMPLEADOS" no encontrada
+Table "EMPLEADOS" not found; SQL statement:
+SELECT * FROM EMPLEADOS [42102-252]
+2026-11-03 09:28:16.624416+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "EMPLEADOS" no encontrada
+Table "EMPLEADOS" not found; SQL statement:
+SELECT * FROM EMPLEADOS [42102-252]
+2026-11-03 09:28:22.942619+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "CLIENTES" no encontrada
+Table "CLIENTES" not found; SQL statement:
+SELECT * FROM CLIENTES [42102-252]
+2026-11-03 09:28:32.942861+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "EMPRESA_VENTAS" no encontrada
+Table "EMPRESA_VENTAS" not found; SQL statement:
+SELECT * FROM EMPRESA_VENTAS [42102-252]
+2026-11-03 09:28:53.465557+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "CLIENTES" no encontrada
+Table "CLIENTES" not found; SQL statement:
+SELECT * FROM CLIENTES [42102-252]
+2026-11-03 09:29:54.033382+01:00 database: flush
+org.h2.message.DbException: Error General : "org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]"
+General error: "org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]" [50000-252]
+	at org.h2.message.DbException.get(DbException.java:212)
+	at org.h2.message.DbException.convert(DbException.java:407)
+	at org.h2.mvstore.db.Store.lambda$new$0(Store.java:123)
+	at org.h2.mvstore.MVStore.handleException(MVStore.java:1693)
+	at org.h2.mvstore.MVStore.panic(MVStore.java:521)
+	at org.h2.mvstore.MVStore.<init>(MVStore.java:298)
+	at org.h2.mvstore.MVStore$Builder.open(MVStore.java:2193)
+	at org.h2.mvstore.db.Store.<init>(Store.java:140)
+	at org.h2.engine.Database.<init>(Database.java:328)
+	at org.h2.engine.Engine.openSession(Engine.java:92)
+	at org.h2.engine.Engine.openSession(Engine.java:222)
+	at org.h2.engine.Engine.createSession(Engine.java:201)
+	at org.h2.engine.SessionRemote.connectEmbeddedOrServer(SessionRemote.java:350)
+	at org.h2.jdbc.JdbcConnection.<init>(JdbcConnection.java:124)
+	at org.h2.Driver.connect(Driver.java:59)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:613)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:199)
+	at main.main(main.java:9)
+Caused by: org.h2.jdbc.JdbcSQLNonTransientException: Error General : "org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]"
+General error: "org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]" [50000-252]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	... 18 more
+Caused by: org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]
+	at org.h2.mvstore.DataUtils.newMVStoreException(DataUtils.java:998)
+	at org.h2.mvstore.SingleFileStore.lockFileChannel(SingleFileStore.java:143)
+	at org.h2.mvstore.SingleFileStore.open(SingleFileStore.java:117)
+	at org.h2.mvstore.SingleFileStore.open(SingleFileStore.java:81)
+	at org.h2.mvstore.MVStore.<init>(MVStore.java:293)
+	... 12 more
+2026-11-03 09:30:04.681191+01:00 database: flush
+org.h2.message.DbException: Error General : "org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]"
+General error: "org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]" [50000-252]
+	at org.h2.message.DbException.get(DbException.java:212)
+	at org.h2.message.DbException.convert(DbException.java:407)
+	at org.h2.mvstore.db.Store.lambda$new$0(Store.java:123)
+	at org.h2.mvstore.MVStore.handleException(MVStore.java:1693)
+	at org.h2.mvstore.MVStore.panic(MVStore.java:521)
+	at org.h2.mvstore.MVStore.<init>(MVStore.java:298)
+	at org.h2.mvstore.MVStore$Builder.open(MVStore.java:2193)
+	at org.h2.mvstore.db.Store.<init>(Store.java:140)
+	at org.h2.engine.Database.<init>(Database.java:328)
+	at org.h2.engine.Engine.openSession(Engine.java:92)
+	at org.h2.engine.Engine.openSession(Engine.java:222)
+	at org.h2.engine.Engine.createSession(Engine.java:201)
+	at org.h2.engine.SessionRemote.connectEmbeddedOrServer(SessionRemote.java:350)
+	at org.h2.jdbc.JdbcConnection.<init>(JdbcConnection.java:124)
+	at org.h2.Driver.connect(Driver.java:59)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:613)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:199)
+	at main.main(main.java:9)
+Caused by: org.h2.jdbc.JdbcSQLNonTransientException: Error General : "org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]"
+General error: "org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]" [50000-252]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	... 18 more
+Caused by: org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]
+	at org.h2.mvstore.DataUtils.newMVStoreException(DataUtils.java:998)
+	at org.h2.mvstore.SingleFileStore.lockFileChannel(SingleFileStore.java:143)
+	at org.h2.mvstore.SingleFileStore.open(SingleFileStore.java:117)
+	at org.h2.mvstore.SingleFileStore.open(SingleFileStore.java:81)
+	at org.h2.mvstore.MVStore.<init>(MVStore.java:293)
+	... 12 more
+2026-11-03 09:30:14.082209+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Columna "EMP_NO" no encontrada
+Column "EMP_NO" not found; SQL statement:
+SELECT EMP_NO, APELLIDO, OFICIO, SALARIO, DEP_NO FROM EMPRESA_VENTAS.CLIENTES [42122-252]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:514)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.expression.ExpressionColumn.getColumnException(ExpressionColumn.java:244)
+	at org.h2.expression.ExpressionColumn.optimizeOther(ExpressionColumn.java:226)
+	at org.h2.expression.ExpressionColumn.optimize(ExpressionColumn.java:213)
+	at org.h2.command.query.Select.optimizeExpressionsAndPreserveAliases(Select.java:1320)
+	at org.h2.command.query.Select.prepareExpressions(Select.java:1207)
+	at org.h2.command.query.Query.prepare(Query.java:236)
+	at org.h2.command.Parser.prepareCommand(Parser.java:492)
+	at org.h2.engine.SessionLocal.prepareLocal(SessionLocal.java:648)
+	at org.h2.engine.SessionLocal.prepareCommand(SessionLocal.java:564)
+	at org.h2.jdbc.JdbcConnection.prepareCommand(JdbcConnection.java:1161)
+	at org.h2.jdbc.JdbcStatement.executeQuery(JdbcStatement.java:94)
+	at main.main(main.java:16)
+2026-11-03 09:41:28.918881+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Schema "empresa_ventas" no encontrado
+Schema "empresa_ventas" not found; SQL statement:
+INSERT INTO empresa_ventas.departamentos (DEP_NO, DNOMBRE, LOCALIDAD)VALUES(depno, 'INFORMATICA', 'OURENSE') [90079-252]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:644)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.command.Parser.getSchema(Parser.java:926)
+	at org.h2.command.Parser.getSchema(Parser.java:932)
+	at org.h2.command.Parser.readTableOrView(Parser.java:7970)
+	at org.h2.command.Parser.readTableOrView(Parser.java:7961)
+	at org.h2.command.Parser.parseInsert(Parser.java:1524)
+	at org.h2.command.Parser.parsePrepared(Parser.java:701)
+	at org.h2.command.Parser.parse(Parser.java:584)
+	at org.h2.command.Parser.parse(Parser.java:559)
+	at org.h2.command.Parser.prepareCommand(Parser.java:487)
+	at org.h2.engine.SessionLocal.prepareLocal(SessionLocal.java:648)
+	at org.h2.engine.SessionLocal.prepareCommand(SessionLocal.java:564)
+	at org.h2.jdbc.JdbcConnection.prepareCommand(JdbcConnection.java:1161)
+	at org.h2.jdbc.JdbcStatement.executeUpdateInternal(JdbcStatement.java:190)
+	at org.h2.jdbc.JdbcStatement.executeUpdate(JdbcStatement.java:147)
+	at main.main(main.java:15)
+2026-11-03 09:42:06.019628+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Columna "depno" no encontrada
+Column "depno" not found; SQL statement:
+INSERT INTO EMPRESA_VENTAS.DEPARTAMENTOS (DEP_NO, DNOMBRE, LOCALIDAD)VALUES(depno, 'INFORMATICA', 'OURENSE') [42122-252]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:514)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.expression.ExpressionColumn.getColumnException(ExpressionColumn.java:244)
+	at org.h2.expression.ExpressionColumn.optimizeOther(ExpressionColumn.java:226)
+	at org.h2.expression.ExpressionColumn.optimize(ExpressionColumn.java:213)
+	at org.h2.command.dml.Insert.doPrepare(Insert.java:299)
+	at org.h2.command.dml.DataChangeStatement.prepare(DataChangeStatement.java:40)
+	at org.h2.command.Parser.prepareCommand(Parser.java:492)
+	at org.h2.engine.SessionLocal.prepareLocal(SessionLocal.java:648)
+	at org.h2.engine.SessionLocal.prepareCommand(SessionLocal.java:564)
+	at org.h2.jdbc.JdbcConnection.prepareCommand(JdbcConnection.java:1161)
+	at org.h2.jdbc.JdbcStatement.executeUpdateInternal(JdbcStatement.java:190)
+	at org.h2.jdbc.JdbcStatement.executeUpdate(JdbcStatement.java:147)
+	at main.main(main.java:15)
+2026-11-03 09:47:20.235941+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "ALTER TABLE EMPRESA_VENTAS.EMPLEADOSSET [*]SALARIO = (SALARIO + SALARIO * 0.05)"; se esperaba "ADD, SET, RENAME, DROP, ALTER"
+Syntax error in SQL statement "ALTER TABLE EMPRESA_VENTAS.EMPLEADOSSET [*]SALARIO = (SALARIO + SALARIO * 0.05)"; expected "ADD, SET, RENAME, DROP, ALTER"; SQL statement:
+ALTER TABLE EMPRESA_VENTAS.EMPLEADOSSET SALARIO = (SALARIO + SALARIO * 0.05) [42001-252]
+2026-11-03 09:48:29.925241+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "ALTER TABLE EMPRESA_VENTAS.EMPLEADOS SET [*]SALARIO = (SALARIO + SALARIO * 0.05)"; se esperaba "REFERENTIAL_INTEGRITY"
+Syntax error in SQL statement "ALTER TABLE EMPRESA_VENTAS.EMPLEADOS SET [*]SALARIO = (SALARIO + SALARIO * 0.05)"; expected "REFERENTIAL_INTEGRITY"; SQL statement:
+ALTER TABLE EMPRESA_VENTAS.EMPLEADOS SET SALARIO = (SALARIO + SALARIO * 0.05) [42001-252]
+2026-11-03 09:50:23.934389+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "ALTER TABLE EMPRESA_VENTAS.EMPLEADOSALTER [*]COLUMN SALARIO = (SALARIO + SALARIO * 0.05)"; se esperaba "ADD, SET, RENAME, DROP, ALTER"
+Syntax error in SQL statement "ALTER TABLE EMPRESA_VENTAS.EMPLEADOSALTER [*]COLUMN SALARIO = (SALARIO + SALARIO * 0.05)"; expected "ADD, SET, RENAME, DROP, ALTER"; SQL statement:
+ALTER TABLE EMPRESA_VENTAS.EMPLEADOSALTER COLUMN SALARIO = (SALARIO + SALARIO * 0.05) [42001-252]
+2026-11-03 09:50:47.066365+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "ALTER TABLE EMPRESA_VENTAS.EMPLEADOSALTER [*]COLUMN SALARIO = (SALARIO + SALARIO * 0.05) CONSTRAINT"; se esperaba "ADD, SET, RENAME, DROP, ALTER"
+Syntax error in SQL statement "ALTER TABLE EMPRESA_VENTAS.EMPLEADOSALTER [*]COLUMN SALARIO = (SALARIO + SALARIO * 0.05) CONSTRAINT"; expected "ADD, SET, RENAME, DROP, ALTER"; SQL statement:
+ALTER TABLE EMPRESA_VENTAS.EMPLEADOSALTER COLUMN SALARIO = (SALARIO + SALARIO * 0.05) CONSTRAINT [42001-252]
+2026-11-03 09:51:31.938695+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "ALTER TABLE EMPRESA_VENTAS.EMPLEADOSMODIFY [*]SALARIO = (SALARIO + SALARIO * 0.05)"; se esperaba "ADD, SET, RENAME, DROP, ALTER"
+Syntax error in SQL statement "ALTER TABLE EMPRESA_VENTAS.EMPLEADOSMODIFY [*]SALARIO = (SALARIO + SALARIO * 0.05)"; expected "ADD, SET, RENAME, DROP, ALTER"; SQL statement:
+ALTER TABLE EMPRESA_VENTAS.EMPLEADOSMODIFY SALARIO = (SALARIO + SALARIO * 0.05) [42001-252]
+2026-11-03 09:52:53.864533+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "EMPLEADOSSET" no encontrada
+Table "EMPLEADOSSET" not found; SQL statement:
+UPDATE EMPRESA_VENTAS.EMPLEADOSSET SALARIO = (SALARIO + SALARIO * 0.05) [42102-252]
+2026-11-03 09:54:37.787779+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Columna "NOMBRE" no encontrada
+Column "NOMBRE" not found; SQL statement:
+SELECT NOMBRE,SALARIO FROM EMPRESA_VENTAS.EMPLEADOS [42122-252]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:514)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.expression.ExpressionColumn.getColumnException(ExpressionColumn.java:244)
+	at org.h2.expression.ExpressionColumn.optimizeOther(ExpressionColumn.java:226)
+	at org.h2.expression.ExpressionColumn.optimize(ExpressionColumn.java:213)
+	at org.h2.command.query.Select.lambda$prepareExpressions$2(Select.java:1209)
+	at java.base/java.util.ArrayList.replaceAllRange(ArrayList.java:1803)
+	at java.base/java.util.ArrayList.replaceAll(ArrayList.java:1793)
+	at org.h2.command.query.Select.prepareExpressions(Select.java:1209)
+	at org.h2.command.query.Query.prepare(Query.java:236)
+	at org.h2.command.Parser.prepareCommand(Parser.java:492)
+	at org.h2.engine.SessionLocal.prepareLocal(SessionLocal.java:648)
+	at org.h2.engine.SessionLocal.prepareCommand(SessionLocal.java:564)
+	at org.h2.jdbc.JdbcConnection.prepareCommand(JdbcConnection.java:1161)
+	at org.h2.jdbc.JdbcStatement.executeInternal(JdbcStatement.java:245)
+	at org.h2.jdbc.JdbcStatement.execute(JdbcStatement.java:231)
+	at org.h2.server.web.WebApp.getResult(WebApp.java:1344)
+	at org.h2.server.web.WebApp.query(WebApp.java:1142)
+	at org.h2.server.web.WebApp$1.next(WebApp.java:1108)
+	at org.h2.server.web.WebApp$1.next(WebApp.java:1095)
+	at org.h2.server.web.WebThread.process(WebThread.java:190)
+	at org.h2.server.web.WebThread.run(WebThread.java:103)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-11-03 09:58:37.525074+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Error de Sintaxis en sentencia SQL "[*]COUNT(DELETE FROM EMPRESA_VENTAS.EMPLEADOS WHERE DEP_NO = NULL)"; se esperaba "COMMIT, CREATE, CALL, CHECKPOINT, COMMENT"
+Syntax error in SQL statement "[*]COUNT(DELETE FROM EMPRESA_VENTAS.EMPLEADOS WHERE DEP_NO = NULL)"; expected "COMMIT, CREATE, CALL, CHECKPOINT, COMMENT"; SQL statement:
+COUNT(DELETE FROM EMPRESA_VENTAS.EMPLEADOS WHERE DEP_NO = NULL) [42001-252]
+2026-11-03 10:03:17.226953+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLNonTransientException: Metodo no permitido en un query. Use execute ó executeQuery en lugar de executeUpdate
+Method is not allowed for a query. Use execute or executeQuery instead of executeUpdate; SQL statement:
+SELECT COUNT(*) FROM EMPRESA_VENTAS.EMPLEADOS WHERE DEP_NO IS NULL [90001-252]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.message.DbException.get(DbException.java:188)
+	at org.h2.command.Prepared.update(Prepared.java:240)
+	at org.h2.command.CommandContainer.update(CommandContainer.java:139)
+	at org.h2.command.Command.executeUpdate(Command.java:307)
+	at org.h2.command.Command.executeUpdate(Command.java:251)
+	at org.h2.jdbc.JdbcStatement.executeUpdateInternal(JdbcStatement.java:196)
+	at org.h2.jdbc.JdbcStatement.executeUpdate(JdbcStatement.java:147)
+	at main.main(main.java:14)
+2026-11-03 10:07:11.695611+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Columna "SELECT COUNT(*) FROM EMPRESA_VENTAS.EMPLEADOS WHERE DEP_NO IS NULL" no encontrada
+Column "SELECT COUNT(*) FROM EMPRESA_VENTAS.EMPLEADOS WHERE DEP_NO IS NULL" not found [42122-252]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:514)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.jdbc.JdbcResultSet.getColumnIndex(JdbcResultSet.java:3518)
+	at org.h2.jdbc.JdbcResultSet.getString(JdbcResultSet.java:301)
+	at main.main(main.java:17)
+2026-11-03 10:07:49.141375+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Columna "SELECT COUNT(DEP_NO) FROM EMPRESA_VENTAS.EMPLEADOS WHERE DEP_NO IS NULL" no encontrada
+Column "SELECT COUNT(DEP_NO) FROM EMPRESA_VENTAS.EMPLEADOS WHERE DEP_NO IS NULL" not found [42122-252]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:514)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.jdbc.JdbcResultSet.getColumnIndex(JdbcResultSet.java:3518)
+	at org.h2.jdbc.JdbcResultSet.getString(JdbcResultSet.java:301)
+	at main.main(main.java:17)
+2026-11-03 10:08:04.115094+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Columna "SELECT COUNT(*) FROM EMPRESA_VENTAS.EMPLEADOS WHERE DEP_NO IS NULL" no encontrada
+Column "SELECT COUNT(*) FROM EMPRESA_VENTAS.EMPLEADOS WHERE DEP_NO IS NULL" not found [42122-252]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:514)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.jdbc.JdbcResultSet.getColumnIndex(JdbcResultSet.java:3518)
+	at org.h2.jdbc.JdbcResultSet.getString(JdbcResultSet.java:301)
+	at main.main(main.java:17)
+2026-11-03 10:08:56.669009+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Columna "SELECT COUNT(*) FROM EMPRESA_VENTAS.EMPLEADOS WHERE DEP_NO IS NULL" no encontrada
+Column "SELECT COUNT(*) FROM EMPRESA_VENTAS.EMPLEADOS WHERE DEP_NO IS NULL" not found [42122-252]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:514)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.jdbc.JdbcResultSet.getColumnIndex(JdbcResultSet.java:3518)
+	at org.h2.jdbc.JdbcResultSet.getInt(JdbcResultSet.java:337)
+	at main.main(main.java:17)
+2026-11-03 10:09:41.025421+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Columna "SELECT COUNT(*) FROM EMPRESA_VENTAS.EMPLEADOS WHERE DEP_NO IS NULL" no encontrada
+Column "SELECT COUNT(*) FROM EMPRESA_VENTAS.EMPLEADOS WHERE DEP_NO IS NULL" not found [42122-252]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:514)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.jdbc.JdbcResultSet.getColumnIndex(JdbcResultSet.java:3518)
+	at org.h2.jdbc.JdbcResultSet.getInt(JdbcResultSet.java:337)
+	at main.main(main.java:17)
+2026-11-04 15:56:37.520052+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "empleados" no encontrada
+Table "empleados" not found; SQL statement:
+INSERT INTO empleados (apellido, oficio, salario, depno) VALUES (?, ?) [42102-252]
+2026-11-04 15:59:14.061369+01:00 database: flush
+org.h2.message.DbException: Error General : "org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]"
+General error: "org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]" [50000-252]
+	at org.h2.message.DbException.get(DbException.java:212)
+	at org.h2.message.DbException.convert(DbException.java:407)
+	at org.h2.mvstore.db.Store.lambda$new$0(Store.java:123)
+	at org.h2.mvstore.MVStore.handleException(MVStore.java:1693)
+	at org.h2.mvstore.MVStore.panic(MVStore.java:521)
+	at org.h2.mvstore.MVStore.<init>(MVStore.java:298)
+	at org.h2.mvstore.MVStore$Builder.open(MVStore.java:2193)
+	at org.h2.mvstore.db.Store.<init>(Store.java:140)
+	at org.h2.engine.Database.<init>(Database.java:328)
+	at org.h2.engine.Engine.openSession(Engine.java:92)
+	at org.h2.engine.Engine.openSession(Engine.java:222)
+	at org.h2.engine.Engine.createSession(Engine.java:201)
+	at org.h2.engine.SessionRemote.connectEmbeddedOrServer(SessionRemote.java:350)
+	at org.h2.jdbc.JdbcConnection.<init>(JdbcConnection.java:124)
+	at org.h2.Driver.connect(Driver.java:59)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:613)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:199)
+	at main.main(main.java:10)
+Caused by: org.h2.jdbc.JdbcSQLNonTransientException: Error General : "org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]"
+General error: "org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]" [50000-252]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	... 18 more
+Caused by: org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]
+	at org.h2.mvstore.DataUtils.newMVStoreException(DataUtils.java:998)
+	at org.h2.mvstore.SingleFileStore.lockFileChannel(SingleFileStore.java:143)
+	at org.h2.mvstore.SingleFileStore.open(SingleFileStore.java:117)
+	at org.h2.mvstore.SingleFileStore.open(SingleFileStore.java:81)
+	at org.h2.mvstore.MVStore.<init>(MVStore.java:293)
+	... 12 more
+2026-11-04 15:59:21.742771+01:00 database: flush
+org.h2.message.DbException: Error General : "org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]"
+General error: "org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]" [50000-252]
+	at org.h2.message.DbException.get(DbException.java:212)
+	at org.h2.message.DbException.convert(DbException.java:407)
+	at org.h2.mvstore.db.Store.lambda$new$0(Store.java:123)
+	at org.h2.mvstore.MVStore.handleException(MVStore.java:1693)
+	at org.h2.mvstore.MVStore.panic(MVStore.java:521)
+	at org.h2.mvstore.MVStore.<init>(MVStore.java:298)
+	at org.h2.mvstore.MVStore$Builder.open(MVStore.java:2193)
+	at org.h2.mvstore.db.Store.<init>(Store.java:140)
+	at org.h2.engine.Database.<init>(Database.java:328)
+	at org.h2.engine.Engine.openSession(Engine.java:92)
+	at org.h2.engine.Engine.openSession(Engine.java:222)
+	at org.h2.engine.Engine.createSession(Engine.java:201)
+	at org.h2.engine.SessionRemote.connectEmbeddedOrServer(SessionRemote.java:350)
+	at org.h2.jdbc.JdbcConnection.<init>(JdbcConnection.java:124)
+	at org.h2.Driver.connect(Driver.java:59)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:613)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:199)
+	at main.main(main.java:10)
+Caused by: org.h2.jdbc.JdbcSQLNonTransientException: Error General : "org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]"
+General error: "org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]" [50000-252]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	... 18 more
+Caused by: org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]
+	at org.h2.mvstore.DataUtils.newMVStoreException(DataUtils.java:998)
+	at org.h2.mvstore.SingleFileStore.lockFileChannel(SingleFileStore.java:143)
+	at org.h2.mvstore.SingleFileStore.open(SingleFileStore.java:117)
+	at org.h2.mvstore.SingleFileStore.open(SingleFileStore.java:81)
+	at org.h2.mvstore.MVStore.<init>(MVStore.java:293)
+	... 12 more
+2026-11-04 16:04:54.004919+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "EMPLEADOS" no encontrada
+Table "EMPLEADOS" not found; SQL statement:
+SELECT * FROM EMPLEADOS [42102-252]
+2026-11-04 16:05:19.915571+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "EMPLEADOS" no encontrada
+Table "EMPLEADOS" not found; SQL statement:
+SELECT * FROM empleados [42102-252]
+2026-11-04 16:05:20.234407+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "EMPLEADOS" no encontrada
+Table "EMPLEADOS" not found; SQL statement:
+SELECT * FROM empleados [42102-252]
+2026-11-04 16:05:20.418688+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "EMPLEADOS" no encontrada
+Table "EMPLEADOS" not found; SQL statement:
+SELECT * FROM empleados [42102-252]
+2026-11-04 16:05:20.570138+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "EMPLEADOS" no encontrada
+Table "EMPLEADOS" not found; SQL statement:
+SELECT * FROM empleados [42102-252]
+2026-11-04 16:05:54.883095+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabla "EMPLEADOS" no encontrada
+Table "EMPLEADOS" not found; SQL statement:
+DELETE FROM EMPLEADOS WHERE EMP_NO = 1001 [42102-252]
+2026-11-13 09:22:23.685904+01:00 database: flush
+org.h2.message.DbException: Error General : "org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]"
+General error: "org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]" [50000-252]
+	at org.h2.message.DbException.get(DbException.java:212)
+	at org.h2.message.DbException.convert(DbException.java:407)
+	at org.h2.mvstore.db.Store.lambda$new$0(Store.java:123)
+	at org.h2.mvstore.MVStore.handleException(MVStore.java:1693)
+	at org.h2.mvstore.MVStore.panic(MVStore.java:521)
+	at org.h2.mvstore.MVStore.<init>(MVStore.java:298)
+	at org.h2.mvstore.MVStore$Builder.open(MVStore.java:2193)
+	at org.h2.mvstore.db.Store.<init>(Store.java:140)
+	at org.h2.engine.Database.<init>(Database.java:328)
+	at org.h2.engine.Engine.openSession(Engine.java:92)
+	at org.h2.engine.Engine.openSession(Engine.java:222)
+	at org.h2.engine.Engine.createSession(Engine.java:201)
+	at org.h2.engine.SessionRemote.connectEmbeddedOrServer(SessionRemote.java:350)
+	at org.h2.jdbc.JdbcConnection.<init>(JdbcConnection.java:124)
+	at org.h2.Driver.connect(Driver.java:59)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:613)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:199)
+	at main.main(main.java:13)
+Caused by: org.h2.jdbc.JdbcSQLNonTransientException: Error General : "org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]"
+General error: "org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]" [50000-252]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	... 18 more
+Caused by: org.h2.mvstore.MVStoreException: The file is locked: C:/Users/Xoel/IdeaProjects/UD2/data/instituto.mv.db [2.5.252/7]
+	at org.h2.mvstore.DataUtils.newMVStoreException(DataUtils.java:998)
+	at org.h2.mvstore.SingleFileStore.lockFileChannel(SingleFileStore.java:143)
+	at org.h2.mvstore.SingleFileStore.open(SingleFileStore.java:117)
+	at org.h2.mvstore.SingleFileStore.open(SingleFileStore.java:81)
+	at org.h2.mvstore.MVStore.<init>(MVStore.java:293)
+	... 12 more

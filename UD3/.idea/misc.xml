@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ExternalStorageConfigurationManager" enabled="true" />
+  <component name="MavenProjectsManager">
+    <option name="originalFiles">
+      <list>
+        <option value="$PROJECT_DIR$/Primeros pasos with JDBC/pom.xml" />
+        <option value="$PROJECT_DIR$/Ejecucion de sentencias SQL With JDBC/pom.xml" />
+        <option value="$PROJECT_DIR$/Funcionalidades avanzadas de JDBC/pom.xml" />
+        <option value="$PROJECT_DIR$/Transacciones y lotes with JDBC/pom.xml" />
+        <option value="$PROJECT_DIR$/Implementacion de un CRUD simple with JDBC/pom.xml" />
+        <option value="$PROJECT_DIR$/Primeros pasos with JPA e Hibernate/Ejercicio1/pom.xml" />
+      </list>
+    </option>
+  </component>
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_25" default="true" project-jdk-name="ms-25 (4)" project-jdk-type="JavaSDK">
+    <output url="file://$PROJECT_DIR$/out" />
+  </component>
+</project>

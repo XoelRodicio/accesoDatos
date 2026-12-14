@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Encoding">
+    <file url="file://$APPLICATION_HOME_DIR$/bin/src/main/java" charset="UTF-8" />
+    <file url="file://$APPLICATION_HOME_DIR$/bin/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Ejecucion de sentencias SQL With JDBC/Ejercicio2.1/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Ejecucion de sentencias SQL With JDBC/Ejercicio2.1/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Ejecucion de sentencias SQL With JDBC/Ejercicio2.2/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Ejecucion de sentencias SQL With JDBC/Ejercicio2.2/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Ejecucion de sentencias SQL With JDBC/Ejercicio2.3/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Ejecucion de sentencias SQL With JDBC/Ejercicio2.3/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Ejecucion de sentencias SQL With JDBC/Ejercicio2.4/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Ejecucion de sentencias SQL With JDBC/Ejercicio2.4/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Ejecucion de sentencias SQL With JDBC/Ejercicio2.5/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Ejecucion de sentencias SQL With JDBC/Ejercicio2.5/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Ejecucion de sentencias SQL With JDBC/Ejercicio2.6/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Ejecucion de sentencias SQL With JDBC/Ejercicio2.6/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Ejecucion de sentencias SQL With JDBC/Ejercicio2.7/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Ejecucion de sentencias SQL With JDBC/Ejercicio2.7/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Ejecucion de sentencias SQL With JDBC/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Ejecucion de sentencias SQL With JDBC/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Funcionalidades avanzadas de JDBC/Ejercicio3.1/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Funcionalidades avanzadas de JDBC/Ejercicio3.1/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Funcionalidades avanzadas de JDBC/Ejercicio3.2/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Funcionalidades avanzadas de JDBC/Ejercicio3.2/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Funcionalidades avanzadas de JDBC/Ejercicio3.3/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Funcionalidades avanzadas de JDBC/Ejercicio3.3/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Funcionalidades avanzadas de JDBC/Ejercicio3.4/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Funcionalidades avanzadas de JDBC/Ejercicio3.4/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Funcionalidades avanzadas de JDBC/Ejercicio3.5/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Funcionalidades avanzadas de JDBC/Ejercicio3.5/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Funcionalidades avanzadas de JDBC/Ejercicio3.6/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Funcionalidades avanzadas de JDBC/Ejercicio3.6/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Funcionalidades avanzadas de JDBC/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Funcionalidades avanzadas de JDBC/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Implementacion de un CRUD simple with JDBC/Ejercicio7.1/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Implementacion de un CRUD simple with JDBC/Ejercicio7.1/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Implementacion de un CRUD simple with JDBC/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Implementacion de un CRUD simple with JDBC/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Primeros pasos with JDBC/Ejercicio1/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Primeros pasos with JDBC/Ejercicio1/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Primeros pasos with JDBC/Ejercicio2/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Primeros pasos with JDBC/Ejercicio2/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Primeros pasos with JDBC/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Primeros pasos with JDBC/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Transacciones y lotes with JDBC/Ejercicio4.1/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Transacciones y lotes with JDBC/Ejercicio4.1/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Transacciones y lotes with JDBC/Ejercicio4.2/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Transacciones y lotes with JDBC/Ejercicio4.2/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Transacciones y lotes with JDBC/Ejercicio4.3/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Transacciones y lotes with JDBC/Ejercicio4.3/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Transacciones y lotes with JDBC/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/Transacciones y lotes with JDBC/src/main/resources" charset="UTF-8" />
+  </component>
+</project>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<pizzas>
+    <pizza nombre="Barbacoa">
+        <ingredientes>
+            <ingrediente>Salsa barbacoa</ingrediente>
+            <ingrediente>Mozarella</ingrediente>
+            <ingrediente>Pollo</ingrediente>
+            <ingrediente>Bacon</ingrediente>
+            <ingrediente>Ternera</ingrediente>
+        </ingredientes>
+    </pizza>
+    <pizza nombre="Cuatro Quesos">
+        <ingredientes>
+            <ingrediente>Salsa tomate</ingrediente>
+            <ingrediente>Queso azul</ingrediente>
+            <ingrediente>Queso gorgonzola</ingrediente>
+            <ingrediente>Queso cremoso</ingrediente>
+            <ingrediente>Queso parmesano</ingrediente>
+            <ingrediente>Orégano</ingrediente>
+        </ingredientes>
+    </pizza>
+</pizzas>
